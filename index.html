@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Na Paru ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:radial-gradient(circle,#68213f,#210817 75%);
+ color:white;
+ font-family:'Tiro Devanagari Marathi',serif;
+ overflow:hidden;
+}
+
+.screen{
+ height:100vh;
+ width:100%;
+ display:none;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:25px;
+ animation:fade .9s ease;
+}
+
+.screen.active{display:flex}
+
+@keyframes fade{
+ from{opacity:0;transform:scale(.94)}
+ to{opacity:1;transform:scale(1)}
+}
+
+h1{
+ font-family:Poppins,sans-serif;
+ font-size:clamp(42px,10vw,75px);
+ color:#ffb1cd;
+ text-shadow:0 0 30px #ff3f8c;
+}
+
+button{
+ margin-top:35px;
+ padding:15px 38px;
+ font-size:18px;
+ color:white;
+ border:none;
+ border-radius:50px;
+ background:linear-gradient(120deg,#b52d65,#ff80ad);
+ box-shadow:0 0 25px #ff579b66;
+ cursor:pointer;
+ font-family:inherit;
+ transition:.3s;
+}
+
+button:active{transform:scale(.94)}
+
+.rose{
+ font-size:clamp(130px,35vw,220px);
+ filter:drop-shadow(0 0 30px #ff6b9e);
+ animation:flower 2s infinite alternate;
+}
+
+@keyframes flower{
+ from{transform:scale(.9)}
+ to{transform:scale(1.08)}
+}
+
+.message{
+ font-size:clamp(23px,6vw,36px);
+ line-height:2;
+ color:#ffe0eb;
+}
+
+.small{
+ color:#ffc0d5;
+ font-size:17px;
+ margin-top:20px;
+}
+
+.letter{
+ display:none;
+ max-width:600px;
+ max-height:75vh;
+ overflow:auto;
+ background:#fff0f5;
+ color:#71334c;
+ border-radius:22px;
+ padding:28px 22px;
+ text-align:left;
+ line-height:2;
+}
+
+.letter h2{
+ text-align:center;
+ color:#bd426d;
+ margin-bottom:20px;
+}
+
+.letter p{margin-bottom:15px}
+
+#musicBtn{
+ position:fixed;
+ top:15px;
+ right:15px;
+ margin:0;
+ padding:10px 15px;
+ font-size:13px;
+ z-index:5;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+ <source src="sorry-song.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="musicToggle()">🎵 Play Song</button>
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="s1">
+ <h1>SORRY...</h1>
+ <p class="small">मनापासून एक गोष्ट सांगायची आहे... ❤️</p>
+ <button onclick="next(2)">CLICK HERE ❤️</button>
+</section>
+
+<!-- SCREEN 2 -->
+<section class="screen" id="s2">
+ <div class="rose">🌹</div>
+ <p class="small">हे एक छोटंसं गुलाब... तुझ्यासाठी ❤️</p>
+ <button onclick="next(3)">NEXT ❤️</button>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="s3">
+ <h1 style="font-family:inherit;font-size:clamp(32px,8vw,55px)">
+ Sorry Na Paru... 🥺
+ </h1>
+ <div class="message">
+  Please बोल ना माझ्याशी... ❤️<br>
+ </div>
+ <button onclick="next(4)">एक गोष्ट सांगायची आहे 💌</button>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen" id="s4">
+ <div style="font-size:65px">💌</div>
+ <h1 style="font-family:inherit;font-size:35px">प्रिय Paru... ❤️</h1>
+ <button onclick="openLetter()">OPEN MY LETTER</button>
+
+ <div class="letter" id="letter">
+  <h2>माझ्या Paru साठी... 🥺❤️</h2>
+
+  <p>सर्वात आधी, माझ्याकडून झालेल्या चुकीसाठी मी तुझी मनापासून माफी मागतो.</p>
+
+  <p>माझ्या एका चुकीमुळे तुला जो त्रास झाला, त्याचं मला खरंच खूप वाईट वाटतं. तुझ्या भावना आणि तुझं मन माझ्यासाठी खूप महत्त्वाचं आहे.</p>
+
+  <p>कदाचित माझ्या बोलण्यामुळे किंवा वागण्यामुळे तुला दुखावलं गेलं असेल. पण विश्वास ठेव, तुला दुखावण्याचा माझा हेतू कधीच नव्हता.</p>
+
+  <p>तुझं हसणं, तुझं बोलणं आणि तुझा आनंद माझ्यासाठी खूप मौल्यवान आहे.</p>
+
+  <p>मी फक्त Sorry म्हणण्यापेक्षा माझ्या वागण्यातून माझी चूक सुधारण्याचा प्रयत्न करेन.</p>
+
+ 
+
+  <h2>Sorr Na Paru... 🥺❤️</h2>
+  <h2>Please बोल ना... 🌹</h2>
+ </div>
+</section>
+
+<script>
+function next(number){
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
+ document.getElementById("s"+number).classList.add("active");
+}
+
+function openLetter(){
+ document.getElementById("letter").style.display="block";
+ document.querySelector("#s4 button").style.display="none";
+}
+
+const music=document.getElementById("music");
+const musicBtn=document.getElementById("musicBtn");
+
+async function musicToggle(){
+ if(music.paused){
+  try{
+   await music.play();
+   musicBtn.innerText="⏸ Pause Song";
+  }catch(e){
+   alert("sorry-song.mp3 GitHub वर Upload केली आहे का तपासा.");
+  }
+ }else{
+  music.pause();
+  musicBtn.innerText="🎵 Play Song";
+ }
+}
+</script>
+
+</body>
+</html>
